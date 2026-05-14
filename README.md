@@ -45,7 +45,7 @@ steps:
 
 ## Example
 
-### Federating with an external service such as AWS
+### Federating with an external service
 
 ```yaml
 name: Deploy
@@ -69,7 +69,7 @@ jobs:
         id: request-token
         uses: sinofseven/action-request-id-token@v1.0.0
         with:
-          audience: sts.amazonaws.com
+          audience: your-audience
 
       - name: Use token
         run: |
