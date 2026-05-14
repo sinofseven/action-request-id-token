@@ -1,0 +1,32 @@
+name: action-request-id-token
+
+description: requesting id token
+
+inputs:
+  audience:
+    description: oidc audience
+    required: false
+    default: audience
+
+outputs:
+  jwt-token:
+    description: JWT Token
+    value: ${{ steps.request-id-token.outputs.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Request ID Token
+      id: request-id-token
+      shell: bash
+      run: |
+        TOKEN=$(curl -sf \
+          -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+          "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=${{ inputs.audience }}" \
+          | jq -r '.value')
+        if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
+          echo "Failed to retrieve ID token" >&2
+          exit 1
+        fi
+        echo "::add-mask::$TOKEN"
+        echo "token=$TOKEN" >> $GITHUB_OUTPUT
