@@ -21,7 +21,7 @@ permissions:
 steps:
   - name: Request ID Token
     id: request-token
-    uses: sinofseven/action-request-id-token@v1
+    uses: sinofseven/action-request-id-token@v1.0.1
     with:
       audience: your-audience
 
@@ -67,7 +67,7 @@ jobs:
 
       - name: Request ID Token
         id: request-token
-        uses: sinofseven/action-request-id-token@v1.0.0
+        uses: sinofseven/action-request-id-token@v1.0.1
         with:
           audience: your-audience
 
